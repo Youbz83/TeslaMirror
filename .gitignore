@@ -1,0 +1,15 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# Rapports de sonde collectés localement
+docs/probe-reports/*.json
+
+# Systèmes
+.DS_Store
+Thumbs.db
+*.swp
+
+# IDE
+.idea/
+.vscode/

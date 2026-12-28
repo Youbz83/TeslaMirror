@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>TeslaMirror — Diagnostic navigateur (Lot 0)</title>
+  <link rel="stylesheet" href="probe.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>TeslaMirror <span class="tag">Lot 0 · Sonde de compatibilité</span></h1>
+      <p class="sub">Diagnostic du navigateur de la voiture — ouvrez cette page depuis la Tesla, sur le hotspot du téléphone.</p>
+    </div>
+    <div class="top-actions">
+      <span id="run-status" class="status-pill st-idle">Prêt</span>
+      <button id="btn-rerun" class="btn btn-primary" type="button">Relancer les tests</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel verdict-panel" id="summary-panel">
+      <div class="verdict-main">
+        <span class="verdict-label">Synthèse transport</span>
+        <strong id="verdict-title" class="verdict-title">Tests en cours…</strong>
+        <span id="verdict-text" class="verdict-text">La sonde mesure les capacités du navigateur (WebRTC, MSE, WebSocket, tactile, clavier…).</span>
+      </div>
+      <div class="counters" id="counters" aria-live="polite">
+        <span class="counter c-pass"><b id="count-pass">0</b> OK</span>
+        <span class="counter c-warn"><b id="count-warn">0</b> à vérifier</span>
+        <span class="counter c-fail"><b id="count-fail">0</b> échecs</span>
+        <span class="counter c-skip"><b id="count-skip">0</b> non testés</span>
+        <span class="counter c-pending"><b id="count-pending">0</b> en attente</span>
+      </div>
+      <div class="save-row">
+        <span id="save-status" class="save-status">Rapport non envoyé.</span>
+        <span class="sep">·</span>
+        <span class="endpoint" id="endpoint-info">Serveur : —</span>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Tests automatiques</h2>
+        <p class="section-note">Exécutés sans interaction. Chaque carte peut être dépliée pour voir les mesures brutes.</p>
+      </div>
+      <div id="auto-grid" class="grid"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Tests manuels</h2>
+        <p class="section-note">Interagissez avec les zones ci-dessous : tactile, clavier Tesla et plein écran. Puis « Envoyer le rapport final ».</p>
+      </div>
+      <div class="manual-grid">
+        <article class="card manual-card" id="card-touch">
+          <div class="card-head">
+            <h3>Tactile &amp; Pointer Events</h3>
+            <span class="badge b-pending" id="badge-touch">En attente</span>
+          </div>
+          <p class="summary" id="summary-touch">Touchez, glissez dans la zone (un doigt, puis deux doigts pour le pincement).</p>
+          <div id="touchpad" class="touchpad" aria-label="Zone de test tactile">
+            <span class="touchpad-hint" id="touchpad-hint">Zone de test tactile — touchez ici</span>
+            <div id="touch-dots" aria-hidden="true"></div>
+          </div>
+          <div class="stats-row" id="touch-stats">Aucun événement pour l'instant.</div>
+          <button id="btn-touch-reset" class="btn btn-ghost" type="button">Réinitialiser le test tactile</button>
+        </article>
+
+        <article class="card manual-card" id="card-keyboard">
+          <div class="card-head">
+            <h3>Clavier Tesla &amp; saisie de texte</h3>
+            <span class="badge b-pending" id="badge-keyboard">En attente</span>
+          </div>
+          <p class="summary" id="summary-keyboard">Appuyez dans le champ puis tapez « Bonjour Tesla 123 » (accents et chiffres bienvenus).</p>
+          <input id="kbd-input" class="text-input" type="text" placeholder="Tapez ici…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" inputmode="text" aria-label="Champ de test clavier">
+          <div class="stats-row" id="kbd-stats">0 événement de saisie.</div>
+          <button id="btn-kbd-reset" class="btn btn-ghost" type="button">Réinitialiser le test clavier</button>
+        </article>
+
+        <article class="card manual-card" id="card-fullscreen">
+          <div class="card-head">
+            <h3>Plein écran</h3>
+            <span class="badge b-pending" id="badge-fullscreen">En attente</span>
+          </div>
+          <p class="summary" id="summary-fullscreen">Testez si la page peut masquer l'interface du navigateur Tesla.</p>
+          <div id="fs-target" class="fs-target">Zone cible du plein écran</div>
+          <div class="btn-row">
+            <button id="btn-fs" class="btn" type="button">Tester le plein écran</button>
+            <button id="btn-fs-exit" class="btn btn-ghost" type="button">Quitter le plein écran</button>
+          </div>
+          <div class="stats-row" id="fs-stats">API Fullscreen : vérification…</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel report-panel">
+      <div class="section-head">
+        <h2>Rapport JSON</h2>
+        <p class="section-note">Le rapport automatique est envoyé au serveur dès la fin des tests. Envoyez le rapport final une fois les tests manuels effectués.</p>
+      </div>
+      <div class="btn-row">
+        <button id="btn-send-final" class="btn btn-primary" type="button">Envoyer le rapport final</button>
+        <button id="btn-copy" class="btn" type="button">Copier le JSON</button>
+        <button id="btn-refresh" class="btn btn-ghost" type="button">Actualiser l'aperçu</button>
+      </div>
+      <details class="raw-details">
+        <summary>Aperçu du rapport</summary>
+        <textarea id="report-json" class="report-json" readonly spellcheck="false" aria-label="Rapport JSON"></textarea>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>TeslaMirror · Lot 0 · page autonome, aucune ressource externe.</span>
+    <span id="footer-ua" class="footer-ua"></span>
+  </footer>
+
+  <script src="probe.js"></script>
+</body>
+</html>

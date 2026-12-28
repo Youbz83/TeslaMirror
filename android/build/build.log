@@ -1,0 +1,53 @@
+TeslaMirror — construction APK debug (sans Gradle)
+  JDK          : D:\Android\jdk
+  SDK          : D:\Android\sdk
+  Build-tools  : D:\Android\sdk\build-tools\android-15
+
+[1] Préparation des dossiers et des assets web (web/viewer → assets/viewer)
+  assets/viewer : index.html, viewer.js, viewer.css
+
+[2] aapt2 compile (ressources)
+
+[3] aapt2 link (manifeste, ressources, assets, R.java)
+
+[4] javac (cœur + couche Android, source/target 8, android.jar)
+  Note: D:\Documents\OpenCode\TeslaMirror\android\app\src\com\teslamirror\MirrorService.java uses or overrides a deprecated API.
+  Note: Recompile with -Xlint:deprecation for details.
+  15 fichiers Java → 72 classes
+
+[5] d8 (dex, min-api 29)
+  classes.dex : 106396 octets
+
+[6] Ajout de classes.dex et des assets à l'APK (chemins à « / »)
+
+[7] zipalign (4 octets)
+
+[8] Signature apksigner (keystore debug)
+  keystore debug existant : D:\Documents\OpenCode\TeslaMirror\android\build\debug.keystore
+
+[9] Vérifications (signature, badging, contenu)
+  Verifies
+  Verified using v1 scheme (JAR signing): false
+  Verified using v2 scheme (APK Signature Scheme v2): false
+  Verified using v3 scheme (APK Signature Scheme v3): true
+  Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+  Verified using v4 scheme (APK Signature Scheme v4): false
+  Signer #1 certificate DN: CN=Android Debug, O=Android, C=US
+  package: name='com.teslamirror' versionCode='2' versionName='0.2.0' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+  minSdkVersion:'29'
+  targetSdkVersion:'35'
+  uses-permission: name='android.permission.INTERNET'
+  uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+  uses-permission: name='android.permission.ACCESS_WIFI_STATE'
+  uses-permission: name='android.permission.FOREGROUND_SERVICE'
+  uses-permission: name='android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION'
+  uses-permission: name='android.permission.POST_NOTIFICATIONS'
+  uses-permission: name='android.permission.WAKE_LOCK'
+  application-label:'TeslaMirror'
+  launchable-activity: name='com.teslamirror.MainActivity'  label='' icon=''
+  contenu vérifié : classes.dex, AndroidManifest.xml, resources.arsc, assets/viewer/index.html, assets/viewer/viewer.js, assets/viewer/viewer.css
+
+✔ APK produit : D:\Documents\OpenCode\TeslaMirror\android\build\out\TeslaMirror-0.2.0-debug.apk
+  Taille : 80.8 Ko — durée 18.6 s
+  SHA-256 : 54E9BF259B567F05EBC00F0C5F4920B6C706D3B1B4BF533BC247D5ED233E4EA6
+  Version 0.2.0 (2), minSdk 29, targetSdk 35

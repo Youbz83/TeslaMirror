@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>TeslaMirror — Miroir du téléphone</title>
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+<div id="app" data-state="boot">
+
+  <header id="topbar">
+    <div class="brand" id="brand" title="Appui long : diagnostic">
+      <span class="brand-mark"><span class="brand-dot"></span>TeslaMirror</span>
+      <span class="brand-sub" id="brand-sub">Miroir du téléphone</span>
+    </div>
+    <div class="top-right">
+      <span id="pill" class="pill pill-idle">Démarrage…</span>
+    </div>
+  </header>
+
+  <div id="stage">
+    <!-- Rail gauche : boutons système + contrôle -->
+    <aside id="rail-left" class="rail rail-left" aria-label="Commandes système du téléphone">
+      <button class="rail-btn" type="button" data-key="back" aria-label="Retour">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        <span>Retour</span>
+      </button>
+      <button class="rail-btn" type="button" data-key="home" aria-label="Accueil">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>
+        <span>Accueil</span>
+      </button>
+      <button class="rail-btn" type="button" data-key="recents" aria-label="Applications récentes">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+        <span>Récents</span>
+      </button>
+      <div class="rail-spacer"></div>
+      <button class="rail-btn rail-toggle" id="btn-control" type="button" aria-pressed="false" aria-label="Autoriser le contrôle depuis la Tesla">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 7-6 2-2 6z"/></svg>
+        <span>Contrôle</span>
+        <span class="rail-sub" id="control-label">Désactivé</span>
+      </button>
+    </aside>
+
+    <!-- Zone vidéo + surface tactile -->
+    <section id="screen-wrap">
+      <div id="screen">
+        <video id="video" muted playsinline preload="auto" disablepictureinpicture></video>
+        <div id="touch" aria-label="Écran tactile du téléphone"></div>
+        <div id="touch-dots" aria-hidden="true"></div>
+
+        <div id="diag" hidden aria-label="Diagnostic">
+          <div class="diag-head">
+            <strong>Diagnostic</strong>
+            <button id="diag-close" type="button" aria-label="Fermer le diagnostic">✕</button>
+          </div>
+          <dl id="diag-list"></dl>
+        </div>
+
+        <div id="overlay" role="status" aria-live="polite">
+          <div class="ov-card">
+            <h2 id="ov-title">Chargement…</h2>
+            <p id="ov-text"></p>
+            <button id="ov-btn" class="big-btn" type="button" hidden>Démarrer le miroir</button>
+          </div>
+        </div>
+
+        <div id="toast" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Rail droit : qualité + outils -->
+    <aside id="rail-right" class="rail rail-right" aria-label="Qualité et outils">
+      <div class="rail-group" role="group" aria-label="Profil de qualité">
+        <span class="rail-title">Qualité</span>
+        <button class="seg-btn" type="button" data-profile="eco">Éco</button>
+        <button class="seg-btn" type="button" data-profile="balanced">Équilibré</button>
+        <button class="seg-btn" type="button" data-profile="quality">Qualité</button>
+      </div>
+      <div class="rail-spacer"></div>
+      <button class="rail-btn" id="btn-keyboard" type="button" aria-pressed="false" aria-label="Ouvrir le clavier de saisie">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M17 10h.01M7 14h10"/></svg>
+        <span>Clavier</span>
+      </button>
+      <button class="rail-btn" id="btn-fullscreen" type="button" aria-label="Plein écran">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        <span id="fullscreen-label">Plein écran</span>
+      </button>
+      <button class="rail-btn" id="btn-diag" type="button" aria-pressed="false" aria-label="Afficher le diagnostic">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-6"/></svg>
+        <span>Diagnostic</span>
+      </button>
+    </aside>
+
+    <!-- Onglets de réveil des rails (mode escamoté après 4,5 s d'inactivité) -->
+    <button class="edge-tab edge-left" id="edge-left" type="button" aria-label="Afficher les commandes">‹</button>
+    <button class="edge-tab edge-right" id="edge-right" type="button" aria-label="Afficher les commandes">›</button>
+  </div>
+
+  <!-- Panneau de saisie de texte (clavier Tesla) -->
+  <div id="keyboard-panel" hidden>
+    <label class="kbd-label" for="text-input">Saisie</label>
+    <input id="text-input" class="text-input" type="text" placeholder="Tapez ici, le texte part vers le téléphone…"
+           autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" inputmode="text">
+    <button id="btn-text-clear" class="kbd-btn" type="button">Effacer</button>
+    <button id="btn-text-enter" class="kbd-btn kbd-primary" type="button">Entrée</button>
+    <button id="btn-kbd-close" class="kbd-btn kbd-ghost" type="button">Fermer</button>
+  </div>
+</div>
+
+<script src="viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+# Projet XcodeGen du Lot 3 (iOS) — génère TeslaMirror.xcodeproj :
+#   brew install xcodegen && xcodegen generate
+#
+# Cibles :
+#   TeslaMirror            application conteneur (SwiftUI) + bouton RPSystemBroadcastPickerView
+#   TeslaMirrorBroadcast   extension de diffusion ReplayKit (VideoToolbox H.264 + fMP4 + HTTP/WS)
+#   TeslaMirrorTests       tests unitaires (muxeur, profils, protocole, jeton, session)
+#
+# Configurations :
+#   Debug / Release   avec App Group group.com.teslamirror.ios (compte développeur payant)
+#   ReleaseFree       sans aucun entitlement : signature possible avec un Apple ID gratuit
+#                     (jeton déterministe, port 8765, profil Équilibré au démarrage)
+name: TeslaMirror
+
+options:
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  developmentLanguage: fr
+
+configs:
+  Debug: debug
+  Release: release
+  ReleaseFree: release
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    MARKETING_VERSION: "0.3.0"
+    CURRENT_PROJECT_VERSION: "3"
+    TARGETED_DEVICE_FAMILY: "1"
+
+targets:
+  TeslaMirror:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes:
+          - Info.plist
+          - "*.entitlements"
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.teslamirror.ios
+        PRODUCT_NAME: TeslaMirror
+        INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/TeslaMirror.entitlements
+        CODE_SIGN_STYLE: Automatic
+      configs:
+        ReleaseFree:
+          CODE_SIGN_ENTITLEMENTS: App/NoEntitlements.entitlements
+    dependencies:
+      - target: TeslaMirrorBroadcast
+        embed: true
+
+  TeslaMirrorBroadcast:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Extension
+        excludes:
+          - Info.plist
+          - "*.entitlements"
+          - Resources
+      - path: Shared
+      - path: Extension/Resources/viewer
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.teslamirror.ios.broadcast
+        PRODUCT_NAME: TeslaMirrorBroadcast
+        INFOPLIST_FILE: Extension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Extension/TeslaMirrorBroadcast.entitlements
+        CODE_SIGN_STYLE: Automatic
+        SKIP_INSTALL: YES
+      configs:
+        ReleaseFree:
+          CODE_SIGN_ENTITLEMENTS: App/NoEntitlements.entitlements
+
+  TeslaMirrorTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+        excludes:
+          - Info.plist
+      - path: Shared
+      - path: Extension/Core
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.teslamirror.ios.tests
+        INFOPLIST_FILE: Tests/Info.plist
+
+schemes:
+  TeslaMirror:
+    build:
+      targets:
+        TeslaMirror: all
+    run:
+      config: Debug
+    archive:
+      config: Release
+  TeslaMirrorTests:
+    build:
+      targets:
+        TeslaMirrorTests: [test]
+    test:
+      config: Debug
+      targets:
+        - TeslaMirrorTests

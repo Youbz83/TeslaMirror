@@ -1,0 +1,21 @@
+{
+  "name": "teslamirror",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Miroir téléphone → navigateur Tesla — Lot 0 : sonde de compatibilité ; Lot 1 : page miroir web, simulateur téléphone et APK Android (cœur Java + couche Android)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node tools/server.mjs",
+    "sim": "node tools/phone-sim.mjs",
+    "test": "node --test tests/server.test.mjs tests/sim.test.mjs",
+    "test:e2e": "node tests/e2e-viewer.mjs",
+    "test:e2e:java": "node tests/e2e-java-muxer.mjs",
+    "test:android": "node android/test/run-tests.mjs",
+    "build:android": "node android/build.mjs",
+    "sync:ios": "node ios/sync-viewer.mjs",
+    "test:ios": "node ios/test/run-tests.mjs"
+  }
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TeslaMirror</string>
+    <string name="accessibility_label">TeslaMirror</string>
+    <string name="accessibility_description">Permet à TeslaMirror d\'injecter les gestes, les boutons système et le texte envoyés depuis la page miroir (contrôle du téléphone depuis l\'écran Tesla). Le service ne lit aucun contenu tant que le contrôle n\'est pas activé.</string>
+    <string name="notification_channel_name">Partage d\'écran</string>
+    <string name="notification_channel_description">Miroir actif vers le navigateur Tesla</string>
+    <string name="notification_title">TeslaMirror</string>
+</resources>

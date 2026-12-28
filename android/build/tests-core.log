@@ -1,0 +1,448 @@
+== Json
+  OK   t
+  OK   id entier → Long
+  OK   x décimal
+  OK   booléen
+  OK   null présent
+  OK   chaîne échappée
+  OK   tableau
+  OK   obj
+  OK   aller-retour text.value
+  OK   aller-retour text.seq
+  OK   aller-retour booléen
+  OK   null sérialisé
+  OK   décimal
+  OK   entier sans .0
+  OK   rejet JSON invalide : 
+  OK   rejet JSON invalide : {
+  OK   rejet JSON invalide : {"a":}
+  OK   rejet JSON invalide : [1,]
+  OK   rejet JSON invalide : tru
+  OK   rejet JSON invalide : "abc
+  OK   rejet JSON invalide : 01x
+  OK   rejet JSON invalide : {"a":1}x
+  OK   rejet JSON invalide : "\u12"
+  OK   str
+  OK   lng défaut
+  OK   bool défaut
+== Token
+  OK   longueur
+  OK   pas de I/L/O/0/1 dans l'alphabet
+  OK   500 jetons conformes
+  OK   jetons variés (> 490 distincts)
+  OK   valide
+  OK   sensible à la casse
+  OK   rejette I, L, O, 0, 1
+  OK   rejette null et mauvaise longueur
+== Protocol
+  OK   valide {"t":"hello","v":1,"role":"viewer"}
+  OK   valide {"t":"hello"}
+  OK   valide {"t":"ping","ts":1734700000000}
+  OK   valide {"t":"pointer","id":1,"phase":"down","x":0.5,"y":0.25}
+  OK   valide {"t":"pointer","id":0,"phase":"move","x":0,"y":1,"p":0}
+  OK   valide {"t":"pinch","ids":[1,2],"phase":"move","cx":0.5,"cy":0.5,"scale":1.2,"angle":-12.5}
+  OK   valide {"t":"wheel","x":0.5,"y":0.5,"dx":0,"dy":120}
+  OK   valide {"t":"key","action":"back"}
+  OK   valide {"t":"text","seq":1,"mode":"replace","value":"bonjour"}
+  OK   valide {"t":"control","enabled":true}
+  OK   valide {"t":"profile","name":"eco"}
+  OK   refuse [] → objet JSON attendu
+  OK   refuse 42 → objet JSON attendu
+  OK   refuse "x" → objet JSON attendu
+  OK   refuse null → objet JSON attendu
+  OK   refuse {"t":"nope"} → type de message inconnu : nope
+  OK   refuse {"t":"hello","role":"phone"} → role invalide
+  OK   refuse {"t":"ping"} → ping.ts invalide
+  OK   refuse {"t":"ping","ts":"1"} → ping.ts invalide
+  OK   refuse {"t":"pointer","id":-1,"phase":"down","x":0.5,"y":0.5} → pointer.id invalide
+  OK   refuse {"t":"pointer","id":32,"phase":"down","x":0.5,"y":0.5} → pointer.id invalide
+  OK   refuse {"t":"pointer","id":1.5,"phase":"down","x":0.5,"y":0.5} → pointer.id invalide
+  OK   refuse {"t":"pointer","id":1,"phase":"tap","x":0.5,"y":0.5} → pointer.phase invalide
+  OK   refuse {"t":"pointer","id":1,"phase":"down","x":-0.1,"y":0.5} → pointer.x/y hors bornes [0,1]
+  OK   refuse {"t":"pointer","id":1,"phase":"down","x":0.5,"y":1.01} → pointer.x/y hors bornes [0,1]
+  OK   refuse {"t":"pointer","id":1,"phase":"down","x":0.5,"y":0.5,"p":2} → pointer.p hors bornes [0,1]
+  OK   refuse {"t":"pinch","ids":[1,1],"phase":"move","cx":0.5,"cy":0.5,"scale":1,"angle":0} → pinch.ids invalide (2 identifiants distincts attendus)
+  OK   refuse {"t":"pinch","ids":[1,2,3],"phase":"move","cx":0.5,"cy":0.5,"scale":1,"angle":0} → pinch.ids invalide (2 identifiants distincts attendus)
+  OK   refuse {"t":"pinch","ids":[1,2],"phase":"move","cx":0.5,"cy":0.5,"scale":0,"angle":0} → pinch.scale invalide
+  OK   refuse {"t":"pinch","ids":[1,2],"phase":"move","cx":0.5,"cy":0.5,"scale":101,"angle":0} → pinch.scale invalide
+  OK   refuse {"t":"pinch","ids":[1,2],"phase":"move","cx":0.5,"cy":0.5,"scale":1,"angle":40000} → pinch.angle invalide
+  OK   refuse {"t":"wheel","x":0.5,"y":0.5,"dx":0,"dy":100001} → wheel.dx/dy invalide
+  OK   refuse {"t":"key","action":"menu"} → key.action inconnue
+  OK   refuse {"t":"text","seq":-1,"mode":"replace","value":""} → text.seq invalide
+  OK   refuse {"t":"text","seq":1,"mode":"paste","value":""} → text.mode invalide
+  OK   refuse {"t":"text","seq":1,"mode":"replace","value":5} → text.value invalide
+  OK   refuse {"t":"control","enabled":"oui"} → control.enabled booléen attendu
+  OK   refuse {"t":"profile","name":"ultra"} → profile.name inconnu
+  OK   texte > 2000 refusé
+  OK   libellés profils
+== Session — configuration et état initial
+  OK   config.v
+  OK   config.token
+  OK   config.transport
+  OK   config.transports
+  OK   config.profiles
+  OK   config.profile
+  OK   control.available
+  OK   control.enabled (défaut OFF)
+  OK   app.name
+  OK   app.version
+  OK   serverTime numérique
+  OK   state.t
+  OK   state.status initial
+  OK   state.control
+  OK   snapshot compteurs
+== Session — flux vidéo, 4001, états
+  OK   codec config mis à jour
+  OK   phone.w
+  OK   phone.h
+  OK   hello → state
+  OK   state.status waiting
+  OK   hello journalisé
+  OK   init envoyé au 1er viewer
+  OK   init identique
+  OK   status → capturing
+  OK   state capturing diffusé
+  OK   action viewer(true)
+  OK   fragment envoyé
+  OK   status → streaming
+  OK   state streaming diffusé
+  OK   ancien viewer fermé 4001
+  OK   compteur replaced
+  OK   nouveau viewer reçoit l'init
+  OK   init v2
+  OK   status après remplacement
+  OK   v1 ne reçoit plus rien
+  OK   v2 reçoit le fragment
+  OK   status redevient streaming
+  OK   nouveau format → init envoyé
+  OK   init2
+  OK   phone.w mis à jour
+  OK   pause → status paused
+  OK   action paused(true)
+  OK   pause → aucun fragment envoyé
+  OK   reprise → streaming
+  OK   reprise → fragment envoyé
+  OK   détachement → waiting
+== Session — contrôle
+  OK   ping → pong
+  OK   contrôle OFF → denied
+  OK   contrôle OFF → pointer non compté
+  OK   toast warn contrôle désactivé
+  OK   aucun geste injecté
+  OK   2e refus compté
+  OK   toast anti-spam (1 seul)
+  OK   control → enabled
+  OK   state control=true diffusé
+  OK   action control:true
+  OK   pointer down injecté
+  OK   pointer move injecté (p défaut 0.5)
+  OK   pinch injecté
+  OK   wheel injecté
+  OK   key injectée
+  OK   compteur pointers
+  OK   compteur pinches
+  OK   compteur wheels
+  OK   compteur keys
+  OK   textes acceptés
+  OK   doublons ignorés
+  OK   ordre des textes
+  OK   texte ancien ignoré
+  OK   3 messages invalides comptés
+  OK   profil appliqué
+  OK   action profile:quality
+  OK   state profile=quality
+  OK   toast profil
+  OK   setControl(false) → state
+  OK   setProfile phone → eco
+  OK   setProfile invalide ignoré
+  OK   ancien viewer contrôle fermé 4001
+  OK   nouveau viewer contrôle reçoit state
+  OK   stats émises
+  OK   stats.fps
+  OK   stats.bitrate
+  OK   stats.keyframe
+  OK   stats.viewers
+  OK   stats en pause : fps/bitrate 0
+== Session — rotation du jeton, arrêt
+  OK   nouveau jeton valide et différent
+  OK   spectateur vidéo fermé 1001
+  OK   spectateur contrôle fermé 1001
+  OK   rotation → paused
+  OK   action token changé
+  OK   jeton imposé
+  OK   arrêt → stopped
+  OK   config après arrêt : jeton inchangé
+== Session — limitation de débit (3 msg/s)
+  OK   3 pongs sur 6 messages
+  OK   3 messages limités
+== Session — debugState / journal
+  OK   debugState.ok
+  OK   debugState.state.token
+  OK   debugState.journal = journal complet
+  OK   journalFrom = since demandé
+  OK   debugState(total) : journal vide
+  OK   debugState(total) : journalFrom = total
+  OK   debugState(999999) : journalFrom borné au total
+== Session — contrôle disponible / accessibilité
+  OK   disponible par défaut
+  OK   config.control.available = false
+  OK   config.control.enabled = false
+  OK   activation refusée si contrôle indisponible
+  OK   compteur denied = 1
+  OK   toast de refus envoyé
+  OK   config.control.available = true
+  OK   activation acceptée quand disponible
+  OK   action onControlChanged(true)
+  OK   state diffusé avec control=true
+  OK   contrôle coupé si indisponible
+  OK   action onControlChanged(false)
+  OK   state diffusé avec control=false
+  OK   pointeur refusé
+== Profiles — dimensions, cadence, débit, niveau H.264
+  OK   eco portrait 1080x2400 → 540x1200
+  OK   eco 15 i/s
+  OK   eco 1,2 Mbit/s
+  OK   balanced portrait 1080x2400 → 720x1600
+  OK   balanced 30 i/s
+  OK   balanced 3 Mbit/s
+  OK   quality paysage 2400x1080 → natif
+  OK   quality 30 i/s
+  OK   quality 6 Mbit/s
+  OK   quality portrait 1440x3200 → 1080x2400
+  OK   quality portrait 1440x2560 plafonné → 1080x1920
+  OK   dimensions toujours paires (1080x2398)
+  OK   pas d'agrandissement (640x360)
+  OK   profil inconnu → balanced
+  OK   1080x1920 balanced → 900x1600
+  OK   dimensions inconnues → 1600x900
+  OK   niveau 640x360@30 → 3.1
+  OK   niveau 540x1200@15 (éco) → 3.1
+  OK   niveau 720x1600@30 (équilibré) → 3.2
+  OK   niveau 1920x1080@30 → 4.0
+  OK   niveau 2400x1080@30 (qualité) → 5.0
+  OK   niveau 1080x2400@30 (qualité portrait) → 5.0
+== Fmp4Muxer — segment d'init
+  OK   pas d'init sans SPS/PPS
+  OK   setCodecConfig(csd0, csd1) prêt
+  OK   init non nul
+  OK   ftyp en tête
+  OK   taille ftyp
+  OK   moov suit ftyp
+  OK   taille moov = reste de l'init
+  OK   codec court depuis SPS
+  OK   mime
+  OK   mvhd en tête de moov
+  OK   taille mvhd = 108
+  OK   mvhd.rate = 1.0
+  OK   mvhd.volume = 1.0
+  OK   mvhd.next_track_ID = 2
+  OK   init contient avc1, avcC, pasp, mvex, trex, mvhd, tkhd, mdhd, hdlr, vmhd, dref, stsd, stts, stsc, stsz, stco
+  OK   avcC présent
+  OK   avcC.configVersion
+  OK   avcC.profil
+  OK   avcC.compat
+  OK   avcC.niveau
+  OK   avcC.lengthSizeMinusOne=3
+  OK   avcC.numSPS=1
+  OK   avcC.taille SPS
+  OK   avcC SPS identique
+  OK   avcC.numPPS=1
+  OK   avcC.taille PPS
+  OK   avcC PPS identique
+  OK   avc1.width
+  OK   avc1.height
+  OK   pas d'init tant que les dimensions manquent
+  OK   init construit dès que les dimensions arrivent
+  OK   codec High
+  OK   SPS+PPS dans csd-0 (repli redondant dans csd-1)
+  OK   m3 codec High
+  OK   avcC High : extension chroma 4:2:0
+== Fmp4Muxer — fragments
+  OK   1re image gardée en attente
+  OK   fragment 1 émis
+  OK   taille fragment = 100 + 8 + données
+  OK   moof en tête
+  OK   taille moof = 100
+  OK   mfhd
+  OK   sequence = 1
+  OK   traf
+  OK   tfhd
+  OK   tfhd default-base-is-moof
+  OK   tfdt
+  OK   tfdt v1
+  OK   tfdt baseMediaDecodeTime = 90000
+  OK   trun
+  OK   trun flags = data-offset+durée+taille+drapeaux
+  OK   trun sample_count = 1
+  OK   trun data_offset = 108
+  OK   trun duration = 3000
+  OK   trun size = taille AVCC
+  OK   trun drapeaux image clé (0x02000000)
+  OK   mdat
+  OK   taille mdat
+  OK   données AVCC (longueurs 4 octets)
+  OK   fragment 2 : séquence = 2
+  OK   fragment 2 : tfdt = 93000
+  OK   fragment 2 : durée = 3000
+  OK   fragment 2 : drapeaux non clé (0x01010000)
+  OK   fragment 2 : mdat
+  OK   fragment 2 : image 2 convertie en AVCC
+  OK   fragment 3 : séquence = 3
+  OK   fragment 3 : tfdt = 96000
+  OK   fragment 3 : durée = 9000 (écart réel)
+  OK   fragment 3 : drapeaux non clé (image 3)
+  OK   fragment 3 : image AVCC passée telle quelle
+  OK   flush émet la dernière image
+  OK   dernière image : séquence = 4
+  OK   dernière image : tfdt = 105000
+  OK   dernière image : durée = 9000
+  OK   dernière image : drapeaux clé
+  OK   flush vide → null
+  OK   reset efface l'init
+  OK   reconfiguration 1280x720
+  OK   image AVCC en premier
+  OK   après reset : séquence = 1
+  OK   après reset : tfdt = 45000
+  OK   nouvelles dimensions
+== Fmp4Muxer — garde-fous
+  OK   writeSample sans init → null
+  OK   flush sans init → null
+  OK   setCodecConfig(null) → false
+  OK   setCodecConfig(non-H264) → false
+  OK   fragment sans donnée ignoré
+  OK   liste utilitaire
+  OK   assets web/viewer présents (D:\Documents\OpenCode\TeslaMirror\web\viewer)
+       serveur de test sur http://127.0.0.1:58747
+== HTTP — santé, redirections, page miroir
+  OK   GET /health → 200
+  OK   health.ok
+  OK   health.name
+  OK   health.version
+  OK   health.uptimeSec numérique
+  OK   GET / → 302
+  OK   Location /
+  OK   GET /t/{token} → 302
+  OK   Location /t/{token}
+  OK   GET /t/{token}/ → 200
+  OK   page = index.html embarqué
+  OK   Content-Type html
+  OK   Cache-Control no-store
+  OK   X-Content-Type-Options
+  OK   Referrer-Policy
+  OK   CSP viewer stricte
+  OK   HEAD /t/{token}/ → 200
+  OK   HEAD sans corps
+  OK   GET viewer.js → 200
+  OK   Content-Type js
+  OK   viewer.js = fichier source
+  OK   GET viewer.css → 200
+  OK   Content-Type css
+  OK   viewer.css = fichier source
+== HTTP — configuration et erreurs
+  OK   GET config → 200
+  OK   config Content-Type
+  OK   config CSP plain
+  OK   config.v
+  OK   config.token
+  OK   config.transport
+  OK   config.codec
+  OK   config.transports
+  OK   config.phone
+  OK   config.control
+  OK   config.profiles
+  OK   config.profile
+  OK   config.app
+  OK   config.serverTime
+  OK   mauvais jeton (casse) /config → 404
+  OK   404 JSON session_expired
+  OK   mauvais jeton page → 404
+  OK   page Session expirée
+  OK   page expirée : CSP plain
+  OK   mauvais jeton POST → 404 texte
+  OK   corps sobre
+  OK   chemin inconnu sous session → 404
+  OK   corps Introuvable
+  OK   POST page → 405
+  OK   POST config → 405 JSON
+  OK   405 corps JSON
+  OK   route inconnue → 404
+  OK   requête invalide → 400
+== WebSocket — refus d'upgrade et contrôle
+       handshake échoué : WebSocketHandshakeException null
+  OK   WS signal mauvais jeton refusé
+       handshake échoué : WebSocketHandshakeException null
+  OK   WS control mauvais jeton refusé
+       handshake échoué : WebSocketHandshakeException null
+  OK   WS chemin inconnu refusé
+  OK   aucun viewer après refus
+  OK   WS control ouvert
+  OK   hello → state
+  OK   state.status waiting
+  OK   state.control true
+  OK   state.transport mse
+  OK   state.profile balanced
+  OK   state.phone
+  OK   ping → pong
+  OK   pointer → action injectée
+  OK   pinch/key/wheel/texte injectés
+  OK   doublon texte ignoré
+  OK   profil → state quality
+  OK   profil → toast
+  OK   profil appliqué
+  OK   2 messages invalides comptés
+  OK   setControl(false) → state control=false
+  OK   geste refusé → toast warn
+  OK   geste refusé compté (denied=1)
+  OK   aucun gesture id 4 injecté
+  OK   setControl(true) → state control=true
+  OK   2e viewer contrôle ouvert
+  OK   ancien viewer contrôle fermé
+  OK   code de fermeture 4001
+  OK   raison replaced
+  OK   compteur replaced
+  OK   2e viewer reçoit state
+== WebSocket — flux vidéo fMP4
+  OK   WS signal ouvert
+  OK   init reçu à l'ouverture
+  OK   status → capturing
+  OK   state capturing diffusé
+  OK   fragment 1 reçu
+  OK   status → streaming
+  OK   state streaming diffusé
+  OK   2e viewer signal ouvert
+  OK   ancien viewer signal fermé
+  OK   code 4001 signal
+  OK   raison replaced signal
+  OK   2e viewer reçoit init
+  OK   fragment 2 reçu par le 2e viewer
+  OK   l'ancien viewer ne reçoit plus de fragment
+  OK   compteur replaced = 2
+  OK   déconnexion signal → waiting
+  OK   state waiting diffusé
+  OK   WS signal réouvert + init
+  OK   state capturing (2e connexion)
+  OK   state paused diffusé
+  OK   aucun fragment envoyé pendant la pause
+  OK   state capturing après reprise
+  OK   fragment reçu après reprise
+  OK   state streaming après reprise
+== WebSocket — rotation du jeton et arrêt
+  OK   jeton renouvelé
+  OK   viewer contrôle fermé 1001
+  OK   viewer signal fermé 1001
+  OK   status → paused
+  OK   ancien jeton /config → 404 JSON
+  OK   nouveau jeton /config → 200
+       handshake échoué : WebSocketHandshakeException null
+  OK   WS ancien jeton refusé
+  OK   WS nouveau jeton accepté + init
+== WebSocket — limitation de débit (5 msg/s)
+  OK   WS contrôle (session limitée) ouvert
+  OK   5 pongs reçus sur 8 pings
+  OK   6e ping non répondu
+  OK   compteur rateLimited = 3
+== Serveur — arrêt
+  OK   serveur arrêté
+  OK   connexions refusées après arrêt
+
+Tests JVM : 420 réussis, 0 échoué(s)

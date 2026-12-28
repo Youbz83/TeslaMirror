@@ -1,0 +1,687 @@
+{
+  "schema": "teslamirror.probe/1",
+  "final": true,
+  "generatedAt": "2026-12-20T02:09:04.753Z",
+  "pageUrl": "http://127.0.0.1:60931/probe/",
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
+    "platform": "Win32",
+    "vendor": "",
+    "language": "fr",
+    "languages": "fr, fr-FR, en-US, en",
+    "screen": [
+      1366,
+      768
+    ],
+    "availScreen": [
+      1366,
+      720
+    ],
+    "viewport": [
+      1600,
+      1115
+    ],
+    "devicePixelRatio": 1,
+    "colorDepth": 24,
+    "orientation": "landscape-primary",
+    "hardwareConcurrency": 8,
+    "deviceMemoryGb": null,
+    "maxTouchPoints": 0,
+    "secureContext": true,
+    "timezone": "Europe/Paris",
+    "webgl": {
+      "webgl": true,
+      "vendor": "Google Inc. (AMD)",
+      "renderer": "ANGLE (AMD, Radeon R9 200 Series Direct3D11 vs_5_0 ps_5_0), or similar",
+      "version": "WebGL 1.0",
+      "maxTextureSize": 16384
+    },
+    "userAgentData": null
+  },
+  "transportHint": {
+    "level": "warn",
+    "title": "WebRTC H.264 non validé — repli MSE H.264 disponible",
+    "text": "Utiliser WebSocket + MSE (fMP4 H.264) pour Android et iOS ; WebSocket binaire opérationnel."
+  },
+  "tests": [
+    {
+      "id": "env",
+      "group": "auto",
+      "title": "Environnement & matériel",
+      "status": "pass",
+      "summary": "Écran 1366×768 @1x · fenêtre 1600×1115 · 8 cœurs · ANGLE (AMD, Radeon R9 200 Series Direct3D11 vs_5_0 ps_5_0), or similar",
+      "details": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
+        "platform": "Win32",
+        "vendor": "",
+        "language": "fr",
+        "languages": "fr, fr-FR, en-US, en",
+        "screen": [
+          1366,
+          768
+        ],
+        "availScreen": [
+          1366,
+          720
+        ],
+        "viewport": [
+          1600,
+          1115
+        ],
+        "devicePixelRatio": 1,
+        "colorDepth": 24,
+        "orientation": "landscape-primary",
+        "hardwareConcurrency": 8,
+        "deviceMemoryGb": null,
+        "maxTouchPoints": 0,
+        "secureContext": true,
+        "timezone": "Europe/Paris",
+        "webgl": {
+          "webgl": true,
+          "vendor": "Google Inc. (AMD)",
+          "renderer": "ANGLE (AMD, Radeon R9 200 Series Direct3D11 vs_5_0 ps_5_0), or similar",
+          "version": "WebGL 1.0",
+          "maxTextureSize": 16384
+        },
+        "userAgentData": null
+      }
+    },
+    {
+      "id": "apis",
+      "group": "auto",
+      "title": "API du navigateur",
+      "status": "pass",
+      "summary": "25/27 API présentes · WebRTC : oui · MSE : oui · WebSocket : oui · PointerEvent : oui · WebCodecs : oui · contexte sécurisé : oui",
+      "details": {
+        "available": 25,
+        "total": 27,
+        "coreMissing": [],
+        "checks": [
+          {
+            "name": "RTCPeerConnection",
+            "available": true,
+            "note": ""
+          },
+          {
+            "name": "RTCDataChannel",
+            "available": true,
+            "note": ""
+          },
+          {
+            "name": "RTCRtpSender.getCapabilities",
+            "available": true,
+            "note": ""
+          },
+          {
+            "name": "RTCRtpReceiver.getCapabilities",
+            "available": true,
+            "note": ""
+          },
+          {
+            "name": "MediaSource (MSE)",
+            "available": true,
+            "note": ""
+          },
+          {
+            "name": "ManagedMediaSource",
+            "available": false,
+            "note": ""
+          },
+          {
+            "name": "WebSocket",
+            "available": true,
+            "note": ""
+          },
+          {
+            "name": "PointerEvent",
+            "available": true,
+            "note": ""
+          },
+          {
+            "name": "TouchEvent",
+            "available": false,
+            "note": ""
+          },
+          {
+            "name": "Fullscreen API",
+            "available": true,
+            "note": ""
+          },
+          {
+            "name": "requestAnimationFrame",
+            "available": true,
+            "note": ""
+          },
+          {
+            "name": "canvas.captureStream",
+            "available": true,
+            "note": ""
+          },
+          {
+            "name": "WebGL",
+            "available": true,
+            "note": ""
+          },
+          {
+            "name": "WebGL2",
+            "available": true,
+            "note": ""
+          },
+          {
+            "name": "WebAssembly",
+            "available": true,
+            "note": ""
+          },
+          {
+            "name": "WebCodecs VideoDecoder",
+            "available": true,
+            "note": ""
+          },
+          {
+            "name": "WebCodecs VideoEncoder",
+            "available": true,
+            "note": ""
+          },
+          {
+            "name": "AudioContext",
+            "available": true,
+            "note": ""
+          },
+          {
+            "name": "localStorage",
+            "available": true,
+            "note": ""
+          },
+          {
+            "name": "fetch",
+            "available": true,
+            "note": ""
+          },
+          {
+            "name": "AbortController",
+            "available": true,
+            "note": ""
+          },
+          {
+            "name": "ResizeObserver",
+            "available": true,
+            "note": ""
+          },
+          {
+            "name": "navigator.mediaDevices",
+            "available": true,
+            "note": ""
+          },
+          {
+            "name": "navigator.clipboard",
+            "available": true,
+            "note": ""
+          },
+          {
+            "name": "navigator.serviceWorker",
+            "available": true,
+            "note": ""
+          },
+          {
+            "name": "crypto.subtle",
+            "available": true,
+            "note": ""
+          },
+          {
+            "name": "EventSource",
+            "available": true,
+            "note": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "codecs",
+      "group": "auto",
+      "title": "Codecs vidéo (MSE · WebRTC · WebCodecs)",
+      "status": "pass",
+      "summary": "MSE H.264 Baseline : OUI · MSE H.264 Main : oui · MSE H.264 High : oui · WebRTC H.264 : oui · WebRTC VP8 : oui · WebCodecs H.264 : oui",
+      "details": {
+        "mse": {
+          "h264-baseline": true,
+          "h264-main": true,
+          "h264-high": true,
+          "h264-aac": true,
+          "vp8": true,
+          "vp9": true,
+          "av1": true
+        },
+        "mseMimes": {
+          "h264-baseline": "video/mp4; codecs=\"avc1.42E01E\"",
+          "h264-main": "video/mp4; codecs=\"avc1.4D401F\"",
+          "h264-high": "video/mp4; codecs=\"avc1.640028\"",
+          "h264-aac": "video/mp4; codecs=\"avc1.42E01E, mp4a.40.2\"",
+          "vp8": "video/webm; codecs=\"vp8\"",
+          "vp9": "video/webm; codecs=\"vp09.00.10.08\"",
+          "av1": "video/mp4; codecs=\"av01.0.04M.08\""
+        },
+        "webrtcReceive": {
+          "supported": true,
+          "mimes": [
+            "VP8",
+            "rtx",
+            "VP9",
+            "H264",
+            "AV1",
+            "ulpfec",
+            "red"
+          ],
+          "h264FmtpLines": [
+            "profile-level-id=42e01f;level-asymmetry-allowed=1;packetization-mode=1",
+            "profile-level-id=42e01f;level-asymmetry-allowed=1",
+            "profile-level-id=42001f;level-asymmetry-allowed=1;packetization-mode=1",
+            "profile-level-id=42001f;level-asymmetry-allowed=1"
+          ],
+          "error": "",
+          "codecs": [
+            {
+              "mimeType": "video/VP8",
+              "clockRate": 90000,
+              "channels": null,
+              "sdpFmtpLine": "max-fs=12288;max-fr=60"
+            },
+            {
+              "mimeType": "video/rtx",
+              "clockRate": 90000,
+              "channels": null,
+              "sdpFmtpLine": ""
+            },
+            {
+              "mimeType": "video/VP9",
+              "clockRate": 90000,
+              "channels": null,
+              "sdpFmtpLine": "max-fs=12288;max-fr=60"
+            },
+            {
+              "mimeType": "video/H264",
+              "clockRate": 90000,
+              "channels": null,
+              "sdpFmtpLine": "profile-level-id=42e01f;level-asymmetry-allowed=1;packetization-mode=1"
+            },
+            {
+              "mimeType": "video/H264",
+              "clockRate": 90000,
+              "channels": null,
+              "sdpFmtpLine": "profile-level-id=42e01f;level-asymmetry-allowed=1"
+            },
+            {
+              "mimeType": "video/H264",
+              "clockRate": 90000,
+              "channels": null,
+              "sdpFmtpLine": "profile-level-id=42001f;level-asymmetry-allowed=1;packetization-mode=1"
+            },
+            {
+              "mimeType": "video/H264",
+              "clockRate": 90000,
+              "channels": null,
+              "sdpFmtpLine": "profile-level-id=42001f;level-asymmetry-allowed=1"
+            },
+            {
+              "mimeType": "video/AV1",
+              "clockRate": 90000,
+              "channels": null,
+              "sdpFmtpLine": "profile=0;level-idx=9;tier=0"
+            },
+            {
+              "mimeType": "video/ulpfec",
+              "clockRate": 90000,
+              "channels": null,
+              "sdpFmtpLine": ""
+            },
+            {
+              "mimeType": "video/red",
+              "clockRate": 90000,
+              "channels": null,
+              "sdpFmtpLine": ""
+            }
+          ]
+        },
+        "webrtcSend": {
+          "supported": true,
+          "mimes": [
+            "VP8",
+            "rtx",
+            "VP9",
+            "H264",
+            "AV1",
+            "ulpfec",
+            "red"
+          ],
+          "error": "",
+          "codecs": [
+            {
+              "mimeType": "video/VP8",
+              "clockRate": 90000,
+              "channels": null,
+              "sdpFmtpLine": "max-fs=12288;max-fr=60"
+            },
+            {
+              "mimeType": "video/rtx",
+              "clockRate": 90000,
+              "channels": null,
+              "sdpFmtpLine": ""
+            },
+            {
+              "mimeType": "video/VP9",
+              "clockRate": 90000,
+              "channels": null,
+              "sdpFmtpLine": "max-fs=12288;max-fr=60"
+            },
+            {
+              "mimeType": "video/H264",
+              "clockRate": 90000,
+              "channels": null,
+              "sdpFmtpLine": "profile-level-id=42e01f;level-asymmetry-allowed=1;packetization-mode=1"
+            },
+            {
+              "mimeType": "video/H264",
+              "clockRate": 90000,
+              "channels": null,
+              "sdpFmtpLine": "profile-level-id=42001f;level-asymmetry-allowed=1;packetization-mode=1"
+            },
+            {
+              "mimeType": "video/AV1",
+              "clockRate": 90000,
+              "channels": null,
+              "sdpFmtpLine": "profile=0;level-idx=9;tier=0"
+            },
+            {
+              "mimeType": "video/ulpfec",
+              "clockRate": 90000,
+              "channels": null,
+              "sdpFmtpLine": ""
+            },
+            {
+              "mimeType": "video/red",
+              "clockRate": 90000,
+              "channels": null,
+              "sdpFmtpLine": ""
+            }
+          ]
+        },
+        "webcodecs": {
+          "available": true,
+          "h264": true,
+          "vp8": true,
+          "vp09": true,
+          "av1": true
+        }
+      }
+    },
+    {
+      "id": "websocket",
+      "group": "auto",
+      "title": "WebSocket binaire (écho, latence, débit)",
+      "status": "pass",
+      "summary": "Écho OK (texte + binaire) · RTT 1 Ko : 7.45 ms (moy.) · 256 Ko : 91.51 Mbit/s utiles",
+      "details": {
+        "url": "ws://127.0.0.1:60931/ws",
+        "protocolNegotiated": "(aucun)",
+        "extensions": "",
+        "textEchoOk": true,
+        "binaryEchoOk": true,
+        "rtt1kMs": {
+          "avg": 7.45,
+          "min": 2,
+          "max": 24,
+          "samples": 20
+        },
+        "throughput256k": {
+          "payloadBytes": 262144,
+          "roundtrips": 6,
+          "avgRoundtripMs": 45.83,
+          "effectiveMbitPerSec": 91.51
+        },
+        "ok": true
+      }
+    },
+    {
+      "id": "webrtc-h264",
+      "group": "auto",
+      "title": "WebRTC boucle locale — H.264",
+      "status": "fail",
+      "summary": "Aucune image H264 décodée en 8 s (état connected, ICE connected)",
+      "details": {
+        "preferred": "H264",
+        "canvas": [
+          640,
+          360
+        ],
+        "codecPreference": "appliquée (2 codec(s) H264 en tête)",
+        "remoteTrack": "video / {6255c5ae-97fc-47b0-a2a7-b7685a0ea683}",
+        "playError": "Error: Délai dépassé : lecture vidéo",
+        "connectionState": "connected",
+        "iceConnectionState": "connected",
+        "iceGatheringState": "complete",
+        "signalingState": "stable",
+        "localCandidates": 4,
+        "receiverTracks": 1,
+        "elapsedMs": 8050,
+        "video": {
+          "readyState": 0,
+          "paused": false,
+          "width": 0,
+          "height": 0,
+          "hasSrcObject": true,
+          "error": null
+        },
+        "stats": null
+      }
+    },
+    {
+      "id": "webrtc-vp8",
+      "group": "auto",
+      "title": "WebRTC boucle locale — VP8",
+      "status": "pass",
+      "summary": "OK — VP8 décodé (video/VP8) · 320×180 · 20 i/s · 35 Ko reçus",
+      "details": {
+        "preferred": "VP8",
+        "canvas": [
+          640,
+          360
+        ],
+        "codecPreference": "appliquée (1 codec(s) VP8 en tête)",
+        "remoteTrack": "video / {90671a09-f8f8-44d5-bc31-6e6154f2bd80}",
+        "connectionState": "connected",
+        "iceConnectionState": "connected",
+        "iceGatheringState": "complete",
+        "signalingState": "stable",
+        "localCandidates": 4,
+        "receiverTracks": 1,
+        "negotiatedCodec": "video/VP8 [max-fs=12288;max-fr=60]",
+        "framesDecoded": 29,
+        "measuredFps": 20,
+        "statsFps": 20,
+        "bytesReceived": 35572,
+        "packetsLost": 0,
+        "jitter": 0.0006,
+        "frameWidth": 320,
+        "frameHeight": 180,
+        "decoderImplementation": null,
+        "video": {
+          "width": 320,
+          "height": 180,
+          "readyState": 4,
+          "paused": false
+        },
+        "elapsedMs": 1404
+      }
+    },
+    {
+      "id": "mse",
+      "group": "auto",
+      "title": "Lecture MSE — H.264 Baseline (fMP4)",
+      "status": "pass",
+      "summary": "OK — H.264 Baseline lu via MSE · 640×360 · 8 images décodées en 301 ms",
+      "details": {
+        "mime": "video/mp4; codecs=\"avc1.42E01E\"",
+        "asset": "assets/sample-h264-baseline.mp4",
+        "supported": true,
+        "assetBytes": 257591,
+        "videoWidth": 640,
+        "videoHeight": 360,
+        "currentTimeSec": 0.24,
+        "totalVideoFrames": 8,
+        "droppedVideoFrames": 0,
+        "readyState": 4,
+        "paused": false,
+        "playError": "",
+        "bufferedEndSec": 4,
+        "mediaSourceState": "ended",
+        "videoError": null,
+        "elapsedMs": 301
+      }
+    },
+    {
+      "id": "autoplay",
+      "group": "auto",
+      "title": "Autoplay & audio",
+      "status": "pass",
+      "summary": "Autoplay muet : autorisé · non muet : bloqué sans geste (normal) · AudioContext : suspended",
+      "details": {
+        "mutedAutoplay": true,
+        "mutedVideo": {
+          "paused": false,
+          "currentTime": 0.25,
+          "width": 320
+        },
+        "audioContextState": "suspended",
+        "unmutedAutoplay": false,
+        "unmutedError": "NotAllowedError: The play method is not allowed by the user agent or the platform in the current context, possibly because the user denied permission.",
+        "audioContextStateAfter": "suspended"
+      }
+    },
+    {
+      "id": "perf",
+      "group": "auto",
+      "title": "Performances de rendu (rAF, canvas)",
+      "status": "pass",
+      "summary": "rAF : 61 i/s · drawImage 1280×720 : 1.37 ms/image · 640×360 : 1.57 ms · canvas désynchronisé : non",
+      "details": {
+        "rafFps": 61,
+        "drawImage1280x720": {
+          "iterations": 30,
+          "totalMs": 41,
+          "avgMs": 1.37
+        },
+        "drawImageScaled640x360": {
+          "iterations": 30,
+          "totalMs": 47,
+          "avgMs": 1.57
+        },
+        "gpuSyncAfterBenchMs": 1,
+        "gpuSyncNote": "Le coût réel de drawImage peut être différé jusqu'à cette synchronisation.",
+        "desynchronizedCanvas": false
+      }
+    },
+    {
+      "id": "storage",
+      "group": "auto",
+      "title": "Stockage local",
+      "status": "pass",
+      "summary": "localStorage opérationnel (mémorisation du jeton de session possible)",
+      "details": {
+        "localStorage": true,
+        "sessionStorage": true,
+        "cookiesEnabled": true
+      }
+    },
+    {
+      "id": "manual-touch",
+      "group": "manual",
+      "title": "Tactile & Pointer Events",
+      "status": "pass",
+      "summary": "Pointer Events opérationnels : 1 appui(s), 14 mouvement(s), 1 pointeur(s) simultané(s) max · type : mouse",
+      "details": {
+        "pointerEventsSupported": true,
+        "pointerDowns": 1,
+        "pointerMoves": 14,
+        "pointerUps": 1,
+        "pointerCancels": 0,
+        "touchStarts": 0,
+        "touchMoves": 0,
+        "touchEnds": 0,
+        "maxSimultaneousPointers": 1,
+        "pointerTypesSeen": [
+          "mouse"
+        ],
+        "activePointersAtEnd": 0,
+        "lastEvent": {
+          "type": "pointerup",
+          "pointerType": "mouse",
+          "id": 0,
+          "x": 331,
+          "y": 140.7,
+          "u": 0.786,
+          "v": 0.612,
+          "pressure": 0
+        },
+        "maxTouchPoints": 0,
+        "updatedAt": "2026-12-20T02:09:02.740Z"
+      }
+    },
+    {
+      "id": "manual-keyboard",
+      "group": "manual",
+      "title": "Clavier Tesla & saisie de texte",
+      "status": "pass",
+      "summary": "Saisie reçue : « Bonjour Tesla 123 éàü » (21 caractère(s), 21 événement(s) input, 21 touche(s), 0 composition(s))",
+      "details": {
+        "inputEvents": 21,
+        "beforeInputEvents": 21,
+        "keydowns": 21,
+        "enterKeydowns": 0,
+        "compositionStarts": 0,
+        "compositionUpdates": 0,
+        "compositionEnds": 0,
+        "valueLength": 21,
+        "lastValue": "Bonjour Tesla 123 éàü",
+        "enterKeyHint": "done",
+        "autocapitalize": "off",
+        "autocorrect": "off",
+        "spellcheck": "false",
+        "inputMode": "text",
+        "updatedAt": "2026-12-20T02:09:03.084Z"
+      }
+    },
+    {
+      "id": "manual-fullscreen",
+      "group": "manual",
+      "title": "Plein écran",
+      "status": "pass",
+      "summary": "Plein écran validé — sortie effectuée (fenêtre 1600×1115).",
+      "details": {
+        "supported": true,
+        "enabled": true,
+        "standardRequest": true,
+        "webkitRequest": false,
+        "method": "standard",
+        "entered": true,
+        "exitedAfterSuccess": true,
+        "viewportAtEntry": [
+          1366,
+          768
+        ],
+        "screenAtEntry": [
+          1366,
+          768
+        ],
+        "currentViewport": [
+          1600,
+          1115
+        ],
+        "lastError": null,
+        "updatedAt": "2026-12-20T02:09:04.133Z"
+      }
+    }
+  ],
+  "receivedAt": "2026-12-20T02:09:04.758Z",
+  "remoteAddress": "127.0.0.1",
+  "userAgentHeader": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
+  "reportId": "20261220T020904Z-final-c82d"
+}
