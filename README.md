@@ -155,7 +155,7 @@ iPhone). Ce qui est vérifié localement : `npm run test:ios` (parité des asset
 plist/entitlements/project.yml/workflow, invariants Swift). La compilation, les tests XCTest du
 cœur (mêmes attendus octet pour octet que le muxeur Android) et la fabrication d'un **IPA non
 signé** sont confiés au workflow GitHub Actions **`.github/workflows/ios.yml`** (runner
-`macos-14`, XcodeGen, simulateur iPhone, `xcodebuild` iphoneos sans signature). L'IPA se signe
+`macos-15-intel`, XcodeGen, simulateur iPhone, `xcodebuild` iphoneos sans signature). L'IPA se signe
 ensuite sur Windows avec **Sideloadly** ou **AltStore** et un **Apple ID gratuit** (7 jours).
 
 - **Sans App Group** (Apple ID gratuit) : jeton déterministe (SHA-256 du chemin du bundle),

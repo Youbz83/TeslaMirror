@@ -21,10 +21,11 @@ on:
 
 jobs:
   build:
-    # macos-14 (arm64) : pool le plus disponible ; macos-15 a régulièrement des files
-    # d'attente (« The job was not acquired by Runner… »). Basculer sur macos-15 ou
-    # macos-15-intel si besoin.
-    runs-on: macos-14
+    # Images macOS encore supportées (déc. 2026) : macos-15 (arm64), macos-26 (= macos-latest,
+    # arm64), macos-15-intel et macos-26-intel (x64). macos-14 est retiré (« configuration
+    # 'macos-14-arm64-us-default' is not supported »). Le pool Intel contourne les files
+    # d'attente des runners arm64 ; repli possible : macos-15 puis macos-26.
+    runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
       - name: Récupérer le dépôt

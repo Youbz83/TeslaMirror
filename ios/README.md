@@ -84,7 +84,7 @@ et bascule sur UserDefaults/chemin dérivé si l'App Group n'est pas signé. La 
 
 ## 2. Construire l'IPA sans Mac (GitHub Actions)
 
-Le workflow `.github/workflows/ios.yml` (runner `macos-14`) fait tout :
+Le workflow `.github/workflows/ios.yml` (runner `macos-15-intel`) fait tout :
 
 1. `node ios/sync-viewer.mjs` (recopie la page miroir dans `Extension/Resources/viewer/`) ;
 2. `xcodegen generate --spec ios/project.yml` ;
@@ -108,6 +108,16 @@ Mode opératoire (une seule fois pour créer le dépôt, puis à chaque mise à 
 
 Le workflow ne demande aucun secret, aucun certificat, aucun compte Apple : l'IPA produit
 n'est **pas signé**, il doit l'être sur le PC avec son propre Apple ID (étape suivante).
+
+### Si le job ne démarre pas (erreur de runner)
+
+- `The configuration 'macos-XX-…' is not supported` : l'image demandée a été retirée par GitHub
+  (les images macOS ne sont supportées que 2 versions). Labels valables fin 2026 : `macos-15`
+  (arm64), `macos-26` (= `macos-latest`, arm64), `macos-15-intel` et `macos-26-intel` (x64).
+  Modifier `runs-on:` dans `.github/workflows/ios.yml` puis pousser.
+- `The job was not acquired by Runner…` / `capacity constraints` : simple pénurie passagère
+  de runners arm64 ; le workflow utilise `macos-15-intel` pour l'éviter. Réessayer plus tard
+  (« Re-run all jobs ») ou passer à `macos-15` / `macos-26`.
 
 ### Si la compilation échoue
 

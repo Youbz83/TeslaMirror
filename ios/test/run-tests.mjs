@@ -274,7 +274,7 @@ const wfPath = join(root, '.github', 'workflows', 'ios.yml');
 if (existsSync(wfPath)) {
   const wf = readFileSync(wfPath, 'utf8');
   for (const needle of [
-    'runs-on: macos-14', 'workflow_dispatch:', 'actions/checkout@v4', 'node ios/sync-viewer.mjs',
+    'runs-on: macos-15-intel', 'workflow_dispatch:', 'actions/checkout@v4', 'node ios/sync-viewer.mjs',
     'xcodegen generate --spec ios/project.yml', 'xcodebuild test', '-scheme TeslaMirrorTests',
     'xcodebuild build', '-scheme TeslaMirror', '-configuration Release', '-sdk iphoneos',
     'CODE_SIGNING_ALLOWED=NO', 'TeslaMirror-unsigned.ipa', 'actions/upload-artifact@v4',

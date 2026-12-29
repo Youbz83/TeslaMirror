@@ -484,7 +484,7 @@ point d'entrée `NSExtensionPrincipalClass = $(PRODUCT_MODULE_NAME).SampleHandle
   permission accordée à l'app s'applique à l'extension — à confirmer sur appareil).
 - Entitlements : App Group `group.com.teslamirror.ios` (configurations `Debug`/`Release`) ;
   configuration `ReleaseFree` sans aucun entitlement pour la signature avec un Apple ID gratuit.
-- Construction sans Mac : `.github/workflows/ios.yml` (GitHub Actions `macos-14`) synchronise
+- Construction sans Mac : `.github/workflows/ios.yml` (GitHub Actions `macos-15-intel`) synchronise
   le viewer, lance XcodeGen, `xcodebuild test` (XCTest sur simulateur iPhone) puis
   `xcodebuild build -sdk iphoneos CODE_SIGNING_ALLOWED=NO` et publie un IPA non signé
   (`TeslaMirror-unsigned.ipa`), signé ensuite sur Windows avec Sideloadly/AltStore.
