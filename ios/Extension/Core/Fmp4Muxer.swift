@@ -314,62 +314,68 @@ final class Fmp4Muxer {
     ])
   }
 
-  private static func matrix() -> [UInt8] {
-    return concat([
-      u32b(0x0001_0000), u32b(0), u32b(0), u32b(0), u32b(0x0001_0000), u32b(0),
-      u32b(0), u32b(0), u32b(0x4000_0000),
-    ])
-  }
+}
 
-  /* ================================================================ */
-  /* Outils binaires                                                  */
-  /* ================================================================ */
+/* ================================================================ */
+/* Outils binaires                                                  */
+/*                                                                  */
+/* Fonctions de portée fichier (et non `static` dans la classe) :   */
+/* en Swift, un membre statique ne peut pas être appelé sans son    */
+/* qualificatif depuis une méthode d'instance (`box(...)` a échoué  */
+/* à la compilation dans buildInit/buildAvcC/buildFragment).        */
+/* ================================================================ */
 
-  private static func u16b(_ v: Int) -> [UInt8] {
-    return [UInt8((v >> 8) & 0xFF), UInt8(v & 0xFF)]
-  }
+private func matrix() -> [UInt8] {
+  return concat([
+    u32b(0x0001_0000), u32b(0), u32b(0), u32b(0), u32b(0x0001_0000), u32b(0),
+    u32b(0), u32b(0), u32b(0x4000_0000),
+  ])
+}
 
-  private static func u32b(_ v: Int64) -> [UInt8] {
-    return [
-      UInt8((v >> 24) & 0xFF), UInt8((v >> 16) & 0xFF), UInt8((v >> 8) & 0xFF), UInt8(v & 0xFF),
-    ]
-  }
+private func u16b(_ v: Int) -> [UInt8] {
+  return [UInt8((v >> 8) & 0xFF), UInt8(v & 0xFF)]
+}
 
-  private static func u64b(_ v: Int64) -> [UInt8] {
-    return u32b((v >> 32) & 0xFFFF_FFFF) + u32b(v & 0xFFFF_FFFF)
-  }
+private func u32b(_ v: Int64) -> [UInt8] {
+  return [
+    UInt8((v >> 24) & 0xFF), UInt8((v >> 16) & 0xFF), UInt8((v >> 8) & 0xFF), UInt8(v & 0xFF),
+  ]
+}
 
-  private static func ascii(_ s: String) -> [UInt8] {
-    return Array(s.utf8)
-  }
+private func u64b(_ v: Int64) -> [UInt8] {
+  return u32b((v >> 32) & 0xFFFF_FFFF) + u32b(v & 0xFFFF_FFFF)
+}
 
-  private static func zeros(_ n: Int) -> [UInt8] {
-    return [UInt8](repeating: 0, count: n)
-  }
+private func ascii(_ s: String) -> [UInt8] {
+  return Array(s.utf8)
+}
 
-  private static func concat(_ parts: [[UInt8]]) -> [UInt8] {
-    var out: [UInt8] = []
-    let total = parts.reduce(0) { $0 + $1.count }
-    out.reserveCapacity(total)
-    for p in parts { out.append(contentsOf: p) }
-    return out
-  }
+private func zeros(_ n: Int) -> [UInt8] {
+  return [UInt8](repeating: 0, count: n)
+}
 
-  private static func box(_ type: String, _ parts: [[UInt8]]) -> [UInt8] {
-    let body = concat(parts)
-    var out = u32b(Int64(8 + body.count))
-    out.append(contentsOf: ascii(type))
-    out.append(contentsOf: body)
-    return out
-  }
+private func concat(_ parts: [[UInt8]]) -> [UInt8] {
+  var out: [UInt8] = []
+  let total = parts.reduce(0) { $0 + $1.count }
+  out.reserveCapacity(total)
+  for p in parts { out.append(contentsOf: p) }
+  return out
+}
 
-  private static func fullBox(_ type: String, _ version: Int, _ flags: Int, _ parts: [[UInt8]]) -> [UInt8] {
-    let header: [UInt8] = [
-      UInt8(version & 0xFF),
-      UInt8((flags >> 16) & 0xFF),
-      UInt8((flags >> 8) & 0xFF),
-      UInt8(flags & 0xFF),
-    ]
-    return box(type, [header] + parts)
-  }
+private func box(_ type: String, _ parts: [[UInt8]]) -> [UInt8] {
+  let body = concat(parts)
+  var out = u32b(Int64(8 + body.count))
+  out.append(contentsOf: ascii(type))
+  out.append(contentsOf: body)
+  return out
+}
+
+private func fullBox(_ type: String, _ version: Int, _ flags: Int, _ parts: [[UInt8]]) -> [UInt8] {
+  let header: [UInt8] = [
+    UInt8(version & 0xFF),
+    UInt8((flags >> 16) & 0xFF),
+    UInt8((flags >> 8) & 0xFF),
+    UInt8(flags & 0xFF),
+  ]
+  return box(type, [header] + parts)
 }

@@ -40,7 +40,20 @@ jobs:
         run: |
           set -euo pipefail
           xcodebuild -version
-          xcodegen --version || brew install xcodegen
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            # Binaire officiel universel (~6 Mo) : quelques secondes, au lieu de ~12 min de
+            # compilation depuis les sources par Homebrew sur macOS 26 Intel (plus de binaires
+            # précompilés pour x86_64 : « Homebrew no longer builds bottles for this configuration »).
+            rm -rf build/xcodegen build/xcodegen.zip
+            mkdir -p build/xcodegen
+            curl -fsSL --retry 3 -o build/xcodegen.zip \
+              https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip
+            unzip -q -o build/xcodegen.zip -d build/xcodegen
+            XCODEGEN_BIN=$(find build/xcodegen -type f -name xcodegen | head -n 1)
+            test -n "$XCODEGEN_BIN"
+            chmod +x "$XCODEGEN_BIN"
+            export PATH="$(cd "$(dirname "$XCODEGEN_BIN")" && pwd):$PATH"
+          fi
           xcodegen --version
           xcodegen generate --spec ios/project.yml
           ls -la ios
@@ -96,6 +109,20 @@ jobs:
           (cd build && zip -qry TeslaMirror-unsigned.ipa Payload)
           ls -lh build/TeslaMirror-unsigned.ipa
           unzip -l build/TeslaMirror-unsigned.ipa | head -n 40
+
+      - name: Résumé des erreurs (en cas d'échec)
+        if: failure()
+        run: |
+          for f in build-tests.log build-app.log; do
+            if [ -f "$f" ]; then
+              {
+                echo "### $f"
+                echo '```'
+                grep -E "error:|Testing failed|TEST FAILED|BUILD FAILED|failed" "$f" | head -n 80 || true
+                echo '```'
+              } >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
 
       - name: Publier les journaux (toujours)
         if: always()
