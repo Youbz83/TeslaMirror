@@ -43,8 +43,8 @@ final class LocalServer {
   /// Démarre l'écoute et retourne le port effectif (utile avec le port 0), ou nil en cas d'échec.
   func start(port: Int) -> Int? {
     stateLock.lock()
-    if running, let l = listener {
-      let p = l.port
+    if running, listener != nil {
+      let p = actualPort
       stateLock.unlock()
       return p
     }

@@ -261,6 +261,8 @@ check('LocalServer : CSP viewer identique à Android', read('Extension/Core/Loca
   "\"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; \"\n    + \"media-src 'self' blob:; connect-src 'self' ws: wss:; base-uri 'none'; \"\n    + \"form-action 'none'; frame-ancestors 'none'\""));
 const session = read('Extension/Core/Session.swift');
 check('Session : contrôle jamais activé (private let control = false)', session.includes('private let control = false'));
+check('LocalServer : start() répété renvoie actualPort (SocketFd n\'a pas de membre port)',
+  !/l\.port\b/.test(read('Extension/Core/LocalServer.swift')) && read('Extension/Core/LocalServer.swift').includes('let p = actualPort'));
 check('Session : profils, états, ping/pong, refus contrôle', session.includes('case "profile":') && session.includes('case "ping":') && session.includes('denyControl(h)'));
 const muxer = read('Extension/Core/Fmp4Muxer.swift');
 check('Fmp4Muxer : timescale 90000', muxer.includes('static let timescale: Int64 = 90000'));
