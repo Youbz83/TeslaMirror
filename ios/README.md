@@ -84,7 +84,7 @@ et bascule sur UserDefaults/chemin dérivé si l'App Group n'est pas signé. La 
 
 ## 2. Construire l'IPA sans Mac (GitHub Actions)
 
-Le workflow `.github/workflows/ios.yml` (runner `macos-15-intel`) fait tout :
+Le workflow `.github/workflows/ios.yml` (runner `macos-26-intel`) fait tout :
 
 1. `node ios/sync-viewer.mjs` (recopie la page miroir dans `Extension/Resources/viewer/`) ;
 2. `xcodegen generate --spec ios/project.yml` ;
@@ -115,9 +115,13 @@ n'est **pas signé**, il doit l'être sur le PC avec son propre Apple ID (étape
   (les images macOS ne sont supportées que 2 versions). Labels valables fin 2026 : `macos-15`
   (arm64), `macos-26` (= `macos-latest`, arm64), `macos-15-intel` et `macos-26-intel` (x64).
   Modifier `runs-on:` dans `.github/workflows/ios.yml` puis pousser.
-- `The job was not acquired by Runner…` / `capacity constraints` : simple pénurie passagère
-  de runners arm64 ; le workflow utilise `macos-15-intel` pour l'éviter. Réessayer plus tard
-  (« Re-run all jobs ») ou passer à `macos-15` / `macos-26`.
+- `The job was not acquired by Runner…` (job annulé après ~15 min de file) : aucun runner
+  hébergé n'a été attribué au job. Constaté le 29/12/2026 sur un dépôt public sans moyen de
+  paiement : `macos-26-intel` démarre en quelques secondes, alors que `macos-15-intel` et les
+  runners arm64 (`macos-15`, `macos-26`) restaient en file puis étaient annulés. Le workflow
+  utilise donc `macos-26-intel`. Pour tester les labels, pousser
+  `.github/workflows/runner-smoke.yml` (jobs `ubuntu-latest`, `macos-26`, `macos-15-intel`,
+  `macos-26-intel`) puis supprimer ce fichier de diagnostic.
 
 ### Si la compilation échoue
 

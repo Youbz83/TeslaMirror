@@ -21,11 +21,13 @@ on:
 
 jobs:
   build:
-    # Images macOS encore supportées (déc. 2026) : macos-15 (arm64), macos-26 (= macos-latest,
-    # arm64), macos-15-intel et macos-26-intel (x64). macos-14 est retiré (« configuration
-    # 'macos-14-arm64-us-default' is not supported »). Le pool Intel contourne les files
-    # d'attente des runners arm64 ; repli possible : macos-15 puis macos-26.
-    runs-on: macos-15-intel
+    # Runner macOS x64 (Intel) : acquis en quelques secondes sur dépôt public, sans moyen
+    # de paiement (vérifié le 29/12/2026 avec .github/workflows/runner-smoke.yml), alors
+    # que macos-15-intel et les runners arm64 (macos-15, macos-26) restaient en file 15 min
+    # puis étaient annulés (« The job was not acquired by Runner of type hosted »).
+    # Images macOS supportées fin 2026 : macos-15 (arm64), macos-26 (= macos-latest, arm64),
+    # macos-15-intel et macos-26-intel (x64). macos-14 est retiré.
+    runs-on: macos-26-intel
     timeout-minutes: 45
     steps:
       - name: Récupérer le dépôt
