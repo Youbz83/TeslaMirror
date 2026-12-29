@@ -459,7 +459,7 @@ final class ScreenEncoder {
     var pb: CVPixelBuffer?
     guard CVPixelBufferCreate(kCFAllocatorDefault, w, h, kCVPixelFormatType_32BGRA, nil, &pb) == kCVReturnSuccess,
           let dst = pb else { return nil }
-    let rc = VTPixelTransferSessionTransferImage(ts, src, dst)
+    let rc = VTPixelTransferSessionTransferImage(ts, from: src, to: dst)
     return rc == noErr ? dst : nil
   }
 

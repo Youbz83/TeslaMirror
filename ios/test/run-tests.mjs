@@ -282,6 +282,7 @@ check('Fmp4Muxer : outils binaires hors classe (private func box)',
   muxer.includes('\nprivate func box(') && !muxer.includes('static func box(') && !muxer.includes('static func fullBox('));
 check('Fmp4Muxer : plus aucun appel non qualifié de membre statique dans les méthodes d\'instance',
   !/\n  private static func (matrix|u16b|u32b|u64b|ascii|zeros|concat)\b/.test(muxer));
+check('ScreenEncoder : VTPixelTransferSessionTransferImage(from:to:)', read('Extension/ScreenEncoder.swift').includes('VTPixelTransferSessionTransferImage(ts, from: src, to: dst)'));
 check('Tests Swift : références SHA-256 du muxeur Android',
   read('Tests/MirrorCoreTests.swift').includes('f50dd83571e960f02aade2869b13b292a5c3234d620fe58eb65f688e683dfbb7'));
 
