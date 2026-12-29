@@ -84,7 +84,7 @@ et bascule sur UserDefaults/chemin dérivé si l'App Group n'est pas signé. La 
 
 ## 2. Construire l'IPA sans Mac (GitHub Actions)
 
-Le workflow `.github/workflows/ios.yml` (runner `macos-15`) fait tout :
+Le workflow `.github/workflows/ios.yml` (runner `macos-14`) fait tout :
 
 1. `node ios/sync-viewer.mjs` (recopie la page miroir dans `Extension/Resources/viewer/`) ;
 2. `xcodegen generate --spec ios/project.yml` ;

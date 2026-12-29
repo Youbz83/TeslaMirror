@@ -21,7 +21,10 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15
+    # macos-14 (arm64) : pool le plus disponible ; macos-15 a régulièrement des files
+    # d'attente (« The job was not acquired by Runner… »). Basculer sur macos-15 ou
+    # macos-15-intel si besoin.
+    runs-on: macos-14
     timeout-minutes: 45
     steps:
       - name: Récupérer le dépôt
