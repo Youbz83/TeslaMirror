@@ -19,7 +19,7 @@ enum Json {
   }
 
   static func bool(_ m: [String: Any], _ key: String, _ def: Bool) -> Bool {
-    if let b = m[key] as? Bool { return b }
+    if let b = ControlProtocol.asBool(m[key]) { return b }
     return def
   }
 

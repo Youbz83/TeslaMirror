@@ -264,6 +264,14 @@ check('Session : contrôle jamais activé (private let control = false)', sessio
 check('LocalServer : start() répété renvoie actualPort (SocketFd n\'a pas de membre port)',
   !/l\.port\b/.test(read('Extension/Core/LocalServer.swift')) && read('Extension/Core/LocalServer.swift').includes('let p = actualPort'));
 check('Session : profils, états, ping/pong, refus contrôle', session.includes('case "profile":') && session.includes('case "ping":') && session.includes('denyControl(h)'));
+const protocol = read('Shared/Protocol.swift');
+check('Protocol : nombres JSON distingués des booléens via CFBoolean (pas de `v is Bool` sur NSNumber)',
+  protocol.includes('return isBoolNumber(n) ? nil : n.doubleValue') && !protocol.includes('!(v is Bool)'));
+check('Protocol : asBool refuse NSNumber non booléen', protocol.includes('return isBoolNumber(n) ? n.boolValue : nil'));
+check('Json.bool : passe par ControlProtocol.asBool', read('Extension/Core/Json.swift').includes('ControlProtocol.asBool(m[key])'));
+check('Tests Swift : tailles/octets AVCC du fragment cohérents avec Android (15 octets, longueur 4)',
+  read('Tests/MirrorCoreTests.swift').includes('XCTAssertEqual(u32(frag1, 92), 15') &&
+  read('Tests/MirrorCoreTests.swift').includes('hex("00000004") + hex("41990011")'));
 const muxer = read('Extension/Core/Fmp4Muxer.swift');
 check('Fmp4Muxer : timescale 90000', muxer.includes('static let timescale: Int64 = 90000'));
 check('Fmp4Muxer : tfdt version 1 (64 bits)', muxer.includes('fullBox("tfdt", 1, 0, [u64b(ptsTicks)])'));

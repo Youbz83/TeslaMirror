@@ -31,8 +31,14 @@ enum ControlProtocol {
 
   /// Vrai si la valeur est un nombre JSON (et non un booléen).
   static func asNumber(_ v: Any?) -> Double? {
-    guard let v = v, !(v is Bool) else { return nil }
-    if let n = v as? NSNumber, !isBoolNumber(n) { return n.doubleValue }
+    guard let v = v else { return nil }
+    // JSONSerialization renvoie des NSNumber. Attention : sur Darwin, `v is Bool`
+    // est vrai pour NSNumber(0) et NSNumber(1) par pontage Swift ; seul un
+    // NSNumber dont le type CoreFoundation est CFBoolean est un booléen JSON.
+    if let n = v as? NSNumber {
+      return isBoolNumber(n) ? nil : n.doubleValue
+    }
+    if v is Bool { return nil }
     if let d = v as? Double { return d }
     if let i = v as? Int { return Double(i) }
     return nil
@@ -45,7 +51,11 @@ enum ControlProtocol {
   /// Vrai booléen JSON uniquement (un nombre 0/1 est refusé, comme côté Java/Node).
   static func asBool(_ v: Any?) -> Bool? {
     guard let v = v else { return nil }
-    if let n = v as? NSNumber, isBoolNumber(n) { return n.boolValue }
+    // Ne pas passer par `v as? Bool` pour un NSNumber : NSNumber(1) y répondrait vrai.
+    if let n = v as? NSNumber {
+      return isBoolNumber(n) ? n.boolValue : nil
+    }
+    if let b = v as? Bool { return b }
     return nil
   }
 

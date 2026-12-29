@@ -156,7 +156,7 @@ final class MuxerTests: XCTestCase {
     XCTAssertEqual(u32(frag1, 80), 1)
     XCTAssertEqual(u32(frag1, 84), 108)
     XCTAssertEqual(u32(frag1, 88), 3000)
-    XCTAssertEqual(u32(frag1, 92), 12)
+    XCTAssertEqual(u32(frag1, 92), 15, "taille AVCC : (4+4) + (4+3) octets")
     XCTAssertEqual(u32(frag1, 96), 0x0200_0000)
     XCTAssertEqual(boxType(frag1, 100), "mdat")
     XCTAssertEqual(u32(frag1, 100), 23, "en-tête 8 + 15 octets AVCC")
@@ -172,7 +172,7 @@ final class MuxerTests: XCTestCase {
     XCTAssertEqual(u32(frag2, 88), 3000)
     XCTAssertEqual(u32(frag2, 96), 0x0101_0000)
     XCTAssertEqual(boxType(frag2, 100), "mdat")
-    XCTAssertEqual(Array(frag2[108...]), START_CODE + hex("41990011"))
+    XCTAssertEqual(Array(frag2[108...]), hex("00000004") + hex("41990011"), "NAL seul précédé de sa longueur AVCC")
 
     guard let frag3 = m.writeSample(sample2, ptsUs: 1_166_666, keyframe: true) else {
       return XCTFail("fragment 3 attendu")
