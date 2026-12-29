@@ -1,0 +1,26 @@
+# Diagnostic temporaire : vérifie que le compte obtient bien un runner hébergé.
+#   - job « linux »  : ubuntu-latest (doit durer quelques secondes) ;
+#   - job « macos »  : macos-26 (arm64, alias macos-latest fin 2026).
+# Si « linux » passe et pas « macos » → blocage propres aux runners macOS.
+# Si aucun ne démarre → blocage du compte (anti-abus / facturation) : support GitHub.
+# À supprimer une fois le diagnostic fait.
+name: runner-smoke
+
+on:
+  push:
+    paths:
+      - ".github/workflows/runner-smoke.yml"
+  workflow_dispatch:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: uname -a && echo "runner linux OK"
+
+  macos:
+    runs-on: macos-26
+    timeout-minutes: 10
+    steps:
+      - run: sw_vers && uname -m && xcodebuild -version && echo "runner macos OK"
