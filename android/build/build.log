@@ -48,6 +48,6 @@ TeslaMirror — construction APK debug (sans Gradle)
   contenu vérifié : classes.dex, AndroidManifest.xml, resources.arsc, assets/viewer/index.html, assets/viewer/viewer.js, assets/viewer/viewer.css
 
 ✔ APK produit : D:\Documents\OpenCode\TeslaMirror\android\build\out\TeslaMirror-0.2.0-debug.apk
-  Taille : 80.8 Ko — durée 18.6 s
-  SHA-256 : 54E9BF259B567F05EBC00F0C5F4920B6C706D3B1B4BF533BC247D5ED233E4EA6
+  Taille : 84.8 Ko — durée 26.2 s
+  SHA-256 : 542EF511316C0C7C59383202374DBF47F0622CCB602018C1AEBD3F0343032470
   Version 0.2.0 (2), minSdk 29, targetSdk 35

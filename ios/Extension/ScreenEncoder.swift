@@ -371,11 +371,10 @@ final class ScreenEncoder {
   }
 
   private static func orientation(of sb: CMSampleBuffer) -> Int {
-    guard let arr = CMSampleBufferGetSampleAttachmentsArray(sb, createIfNecessary: false),
-          CFArrayGetCount(arr) > 0,
-          let raw = CFArrayGetValueAtIndex(arr, 0) else { return 1 }
-    let dict = unsafeBitCast(raw, to: NSDictionary.self)
-    guard let num = dict[RPVideoSampleOrientationKey] as? NSNumber else { return 1 }
+    // ReplayKit pose RPVideoSampleOrientationKey comme attachement du CMSampleBuffer
+    // (CMGetAttachment), et non dans le tableau d'attachements par échantillon.
+    guard let num = CMGetAttachment(sb, key: RPVideoSampleOrientationKey as CFString,
+                                    attachmentModeOut: nil) as? NSNumber else { return 1 }
     return num.intValue
   }
 

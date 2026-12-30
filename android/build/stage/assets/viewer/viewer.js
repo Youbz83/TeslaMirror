@@ -27,6 +27,8 @@
   const btnControl = $('btn-control');
   const controlLabel = $('control-label');
   const btnKeyboard = $('btn-keyboard');
+  const btnRotate = $('btn-rotate');
+  const rotateLabel = $('rotate-label');
   const btnFullscreen = $('btn-fullscreen');
   const fullscreenLabel = $('fullscreen-label');
   const btnDiag = $('btn-diag');
@@ -60,6 +62,7 @@
     config: null,
     started: false,
     replaced: false,
+    rotation: 0,
     remote: { status: '', control: false, profile: '', phone: null },
     controlWs: null,
     signalWs: null,
@@ -204,6 +207,7 @@
     if (cfg.phone) S.remote.phone = cfg.phone;
     applyControl(S.remote.control, true);
     applyProfile(cfg.profile || '');
+    applyRotation();
     if (!S.initialized) {
       S.initialized = true;
       if (readAutostart() === token) start();
@@ -665,8 +669,11 @@
   const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
   const nowMs = () => (window.performance && performance.now ? performance.now() : Date.now());
 
-  function contentRect() {
-    const r = touchEl.getBoundingClientRect();
+  function rotationDeg() {
+    return ((Math.round(S.rotation / 90) * 90) % 360 + 360) % 360;
+  }
+
+  function videoNaturalSize() {
     let vw = video.videoWidth;
     let vh = video.videoHeight;
     if (!vw || !vh) {
@@ -674,22 +681,70 @@
       vw = (ph && ph.w) || 16;
       vh = (ph && ph.h) || 9;
     }
+    return { vw: vw, vh: vh };
+  }
+
+  /** Applique la rotation locale (0/90/180/270°) à la vidéo et met à jour son libellé. */
+  function applyRotation() {
+    const r = rotationDeg();
+    const box = touchEl.getBoundingClientRect();
+    const n = videoNaturalSize();
+    const sideways = r === 90 || r === 270;
+    const fitW = sideways ? n.vh : n.vw;
+    const fitH = sideways ? n.vw : n.vh;
+    if (box.width > 0 && box.height > 0) {
+      const k = Math.min(box.width / fitW, box.height / fitH);
+      video.style.width = Math.max(1, n.vw * k).toFixed(2) + 'px';
+      video.style.height = Math.max(1, n.vh * k).toFixed(2) + 'px';
+      video.style.left = '50%';
+      video.style.top = '50%';
+      video.style.right = 'auto';
+      video.style.bottom = 'auto';
+      video.style.transform = 'translate(-50%, -50%) rotate(' + r + 'deg)';
+    }
+    if (rotateLabel) rotateLabel.textContent = r + '°';
+    if (btnRotate) btnRotate.setAttribute('aria-label', 'Pivoter l’image de 90° (rotation actuelle : ' + r + '°)');
+  }
+
+  function contentRect() {
+    const r = touchEl.getBoundingClientRect();
+    const n = videoNaturalSize();
+    const rdeg = rotationDeg();
+    const sideways = rdeg === 90 || rdeg === 270;
+    const vw = sideways ? n.vh : n.vw;
+    const vh = sideways ? n.vw : n.vh;
     const scale = Math.min(r.width / vw, r.height / vh);
     const w = vw * scale;
     const h = vh * scale;
     return { left: r.left + (r.width - w) / 2, top: r.top + (r.height - h) / 2, width: w, height: h };
   }
 
-  /** Coordonnées normalisées [0,1] dans la zone vidéo réellement affichée (bornées aux bords). */
+  /** Coordonnées normalisées [0,1] dans l'orientation du téléphone (rotation locale inversée). */
   function normFromClient(clientX, clientY) {
     const c = contentRect();
     const rawX = (clientX - c.left) / c.width;
     const rawY = (clientY - c.top) / c.height;
-    return {
-      x: clamp01(rawX), y: clamp01(rawY),
-      inside: rawX >= 0 && rawX <= 1 && rawY >= 0 && rawY <= 1,
-    };
+    const inside = rawX >= 0 && rawX <= 1 && rawY >= 0 && rawY <= 1;
+    const sx = clamp01(rawX);
+    const sy = clamp01(rawY);
+    const rdeg = rotationDeg();
+    if (rdeg === 90) return { x: sy, y: 1 - sx, inside: inside };
+    if (rdeg === 180) return { x: 1 - sx, y: 1 - sy, inside: inside };
+    if (rdeg === 270) return { x: 1 - sy, y: sx, inside: inside };
+    return { x: sx, y: sy, inside: inside };
   }
+
+  function rotateViewer() {
+    noteUiActivity();
+    S.rotation = (rotationDeg() + 90) % 360;
+    cancelAllPointers();
+    applyRotation();
+    showToast('Image pivotée à ' + S.rotation + '°', 'info');
+  }
+  btnRotate.addEventListener('click', rotateViewer);
+  window.addEventListener('resize', applyRotation);
+  video.addEventListener('loadedmetadata', applyRotation);
+  video.addEventListener('resize', applyRotation);
 
   function makeDot(p) {
     const d = doc.createElement('div');
@@ -1030,6 +1085,7 @@
 
   setInterval(tick, TICK_MS);
   renderOverlay();
+  applyRotation();
 
   if (!token) {
     S.initialized = true;
@@ -1051,7 +1107,9 @@
     get kbdOpen() { return S.kbdOpen; },
     get controlOpen() { return S.controlOpen; },
     get signalOpen() { return S.signalOpen; },
+    get rotation() { return rotationDeg(); },
     get video() { return video; },
+    rotate: rotateViewer,
     contentRect,
     normFromClient,
   };

@@ -312,7 +312,7 @@
   OK   fragment sans donnée ignoré
   OK   liste utilitaire
   OK   assets web/viewer présents (D:\Documents\OpenCode\TeslaMirror\web\viewer)
-       serveur de test sur http://127.0.0.1:58747
+       serveur de test sur http://127.0.0.1:54047
 == HTTP — santé, redirections, page miroir
   OK   GET /health → 200
   OK   health.ok
