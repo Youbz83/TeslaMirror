@@ -474,6 +474,11 @@
     try { video.pause(); } catch (e) { /* ignore */ }
     try { video.removeAttribute('src'); video.load(); } catch (e) { /* ignore */ }
     video.playbackRate = 1;
+    // Le compteur d'images décodées repart de zéro avec le nouveau média : sans cela,
+    // le watchdog « flux figé » ne voit plus la progression et boucle en reconnexions.
+    S.metrics.frames = 0;
+    S.metrics.fps = 0;
+    S.fpsWin = { t: 0, n: 0 };
   }
 
   function handleMedia(data) {
@@ -490,6 +495,7 @@
   function beginMseSession(initBytes) {
     if (typeof window.MediaSource === 'undefined') { showToast('MediaSource indisponible sur ce navigateur', 'error'); return; }
     resetMse();
+    S.lastProgressAt = Date.now();
     const gen = S.mse.gen;
     let ms;
     try { ms = new MediaSource(); } catch (e) { showToast('MediaSource indisponible', 'error'); return; }
@@ -627,6 +633,11 @@
     const now = Date.now();
     if (S.started) {
       const f = frameCount();
+      if (f < S.metrics.frames) {
+        // Le navigateur a remis le compteur à zéro (nouveau média / nouveau MSE).
+        S.metrics.frames = 0;
+        S.fpsWin = { t: 0, n: 0 };
+      }
       if (f > S.metrics.frames) {
         S.metrics.frames = f;
         S.lastProgressAt = now;
@@ -669,8 +680,20 @@
   const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
   const nowMs = () => (window.performance && performance.now ? performance.now() : Date.now());
 
-  function rotationDeg() {
+  /** Vrai si la vidéo reçue est en paysage (plus large que haute). */
+  function isLandscapeVideo() {
+    return video.videoWidth > 0 && video.videoHeight > 0 && video.videoWidth > video.videoHeight;
+  }
+
+  /** Rotation choisie avec le bouton Pivoter (0/90/180/270°). */
+  function userRotationDeg() {
     return ((Math.round(S.rotation / 90) * 90) % 360 + 360) % 360;
+  }
+
+  /** Rotation affichée : demi-tour automatique (180°) en paysage, en plus du choix local. */
+  function rotationDeg() {
+    const base = userRotationDeg();
+    return isLandscapeVideo() ? (base + 180) % 360 : base;
   }
 
   function videoNaturalSize() {
@@ -736,10 +759,10 @@
 
   function rotateViewer() {
     noteUiActivity();
-    S.rotation = (rotationDeg() + 90) % 360;
+    S.rotation = (userRotationDeg() + 90) % 360;
     cancelAllPointers();
     applyRotation();
-    showToast('Image pivotée à ' + S.rotation + '°', 'info');
+    showToast('Image pivotée à ' + rotationDeg() + '°', 'info');
   }
   btnRotate.addEventListener('click', rotateViewer);
   window.addEventListener('resize', applyRotation);

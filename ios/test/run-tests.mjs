@@ -60,10 +60,19 @@ const viewerJs = read('Extension/Resources/viewer/viewer.js');
 check('viewer.js sans URL externe', !/https?:\/\/(?!www\.w3\.org)/.test(viewerJs.replace(/\/\/[^\n]*/g, '')));
 check('viewer : bouton Pivoter + libellé de rotation', html.includes('id="btn-rotate"') && html.includes('id="rotate-label"'));
 check('viewer : rotation locale par pas de 90° et rotation inversée pour le tactile',
-  viewerJs.includes('S.rotation = (rotationDeg() + 90) % 360') &&
+  viewerJs.includes('S.rotation = (userRotationDeg() + 90) % 360') &&
   viewerJs.includes("'translate(-50%, -50%) rotate(' + r + 'deg)'") &&
   viewerJs.includes('if (rdeg === 90) return { x: sy, y: 1 - sx, inside: inside };') &&
   viewerJs.includes('if (rdeg === 270) return { x: 1 - sy, y: sx, inside: inside };'));
+check('viewer : demi-tour automatique (180°) en paysage, cumulé avec le bouton Pivoter',
+  viewerJs.includes('function isLandscapeVideo()') &&
+  viewerJs.includes('video.videoWidth > video.videoHeight') &&
+  viewerJs.includes('return isLandscapeVideo() ? (base + 180) % 360 : base;') &&
+  viewerJs.includes('if (rdeg === 180) return { x: 1 - sx, y: 1 - sy, inside: inside };'));
+check('viewer : remise à zéro du compteur d’images au nouveau MSE (anti-boucle « flux figé »)',
+  viewerJs.includes('S.metrics.frames = 0;\n    S.metrics.fps = 0;\n    S.fpsWin = { t: 0, n: 0 };') &&
+  viewerJs.includes('if (f < S.metrics.frames) {') &&
+  viewerJs.includes('S.lastProgressAt = Date.now();\n    const gen = S.mse.gen;'));
 
 /* ---------------- 2. Fichiers attendus ---------------- */
 const required = [

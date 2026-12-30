@@ -236,7 +236,9 @@ profil, format vidéo, erreurs VideoToolbox).
 3. La Tesla (connectée au hotspot) atteint `http://172.20.10.x:8765/t/<jeton>/` et le viewer
    affiche l'image (décodage H.264 MSE).
 4. Orientation portrait → paysage → portrait : l'image reste droite (sinon inverser les signes
-   de rotation dans `ScreenEncoder.scale`).
+   de rotation dans `ScreenEncoder.scale`). En paysage, le viewer applique par défaut un
+   demi-tour (180°) pour compenser le montage du téléphone ; le bouton **Pivoter** reste
+   disponible pour ajuster par pas de 90° (le réglage local est conservé en revenant en portrait).
 5. Changement de profil depuis la page miroir : l'image reprend en 1–2 s au nouveau format.
 6. Mesures : latence (P50/P95), mémoire de l'extension, durée de session, reconnexion après
    coupure Wi-Fi (page Diagnostic du viewer).
